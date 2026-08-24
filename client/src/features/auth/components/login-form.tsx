@@ -17,6 +17,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+const DEMO_EMAIL = "john@doe.com";
+const DEMO_PASSWORD = "12345678";
+
 export function LoginForm() {
   const router = useRouter();
 
@@ -27,6 +30,7 @@ export function LoginForm() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -35,6 +39,11 @@ export function LoginForm() {
       password: "",
     },
   });
+
+  const handleTryDemo = () => {
+    setValue("email", DEMO_EMAIL, { shouldValidate: true });
+    setValue("password", DEMO_PASSWORD, { shouldValidate: true });
+  };
 
   const onSubmit = async (data: LoginFormData) => {
     try {
@@ -130,6 +139,15 @@ export function LoginForm() {
 
         {isSubmitting ? "Signing in..." : "Sign in"}
       </Button>
+
+      <button
+        type="button"
+        onClick={handleTryDemo}
+        className="text-muted-foreground hover:text-foreground mx-auto block text-sm underline-offset-4 transition-colors hover:underline disabled:opacity-50"
+        disabled={isSubmitting}
+      >
+        Try Demo
+      </button>
 
       <p className="text-muted-foreground text-center text-sm">
         Dont have an account?{" "}
